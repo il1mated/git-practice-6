@@ -15,6 +15,8 @@ def create_matrix(rows, cols, matrix):
         return create_manual(rows, cols)
     if choice == "2":
         return create_auto(rows, cols)
+    if choice != "3":
+        print("Неверный способ создания массива.")
     return matrix
 
 
