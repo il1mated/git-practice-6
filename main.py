@@ -44,7 +44,11 @@ def main():
         choice = input("Выберите пункт: ").strip()
 
         if choice == "1":
-            rows, cols = input_size()
+            new_rows, new_cols = input_size()
+            if matrix is not None and (new_rows, new_cols) != (rows, cols):
+                matrix = None
+                print("Размер изменён. Создайте новый массив (пункт 2).")
+            rows, cols = new_rows, new_cols
             print(f"Размер задан: {rows} x {cols}")
 
         elif choice == "2":
