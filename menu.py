@@ -23,13 +23,15 @@ def input_size():
 
 def pause():
     input("\nНажмите Enter для продолжения...")
-    
+
+
 def show_create_menu():
     print("\nСпособы создания:")
     print("  1. Вручную")
     print("  2. Автоматически")
     print("  3. Назад")
-    
+
+
 def show_functions_menu():
     print("\n--- ФУНКЦИИ (вариант 8) ---")
     print("a) Сумма элементов каждой строки и столбца (функция 6)")

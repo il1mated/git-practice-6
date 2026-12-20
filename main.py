@@ -1,7 +1,19 @@
-from menu import (show_main_menu, input_size, pause,
-                  show_create_menu, show_functions_menu)
-from matrix_ops import (create_manual, create_auto,
-                        func_6, func_21, func_22, func_3, func_17)
+from menu import (
+    show_main_menu,
+    input_size,
+    pause,
+    show_create_menu,
+    show_functions_menu,
+)
+from matrix_ops import (
+    create_manual,
+    create_auto,
+    func_6,
+    func_21,
+    func_22,
+    func_3,
+    func_17,
+)
 
 
 def create_matrix(rows, cols, matrix):
