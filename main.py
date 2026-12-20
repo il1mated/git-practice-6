@@ -4,6 +4,37 @@ from matrix_ops import (create_manual, create_auto,
                         func_6, func_21, func_22, func_3, func_17)
 
 
+def create_matrix(rows, cols, matrix):
+    if rows == 0 or cols == 0:
+        print("Сначала введите размер массива (пункт 1).")
+        return matrix
+
+    show_create_menu()
+    choice = input("Выберите: ").strip()
+    if choice == "1":
+        return create_manual(rows, cols)
+    if choice == "2":
+        return create_auto(rows, cols)
+    return matrix
+
+
+def apply_operation(matrix):
+    if matrix is None:
+        print("Сначала создайте массив (пункт 2).")
+        return matrix
+
+    show_functions_menu()
+    choice = input("Выберите функцию: ").strip().lower()
+    operations = {"a": func_6, "b": func_21, "c": func_22, "d": func_3}
+    if choice == "e":
+        return func_17(matrix)
+    if choice in operations:
+        operations[choice](matrix)
+    elif choice != "0":
+        print("Неверный выбор.")
+    return matrix
+
+
 def main():
     rows = cols = 0
     matrix = None
@@ -17,17 +48,7 @@ def main():
             print(f"Размер задан: {rows} x {cols}")
 
         elif choice == "2":
-            if rows == 0 or cols == 0:
-                print("Сначала введите размер массива (пункт 1).")
-            else:
-                show_create_menu()
-                sub = input("Выберите: ").strip()
-                if sub == "1":
-                    matrix = create_manual(rows, cols)
-                elif sub == "2":
-                    matrix = create_auto(rows, cols)
-                elif sub == "3":
-                    pass  # назад
+            matrix = create_matrix(rows, cols, matrix)
 
         elif choice == "3":
             if matrix is None:
@@ -37,25 +58,7 @@ def main():
                 print(matrix)
 
         elif choice == "4":
-            if matrix is None:
-                print("Сначала создайте массив (пункт 2).")
-            else:
-                show_functions_menu()
-                f = input("Выберите функцию: ").strip().lower()
-                if f == "a":
-                    func_6(matrix)
-                elif f == "b":
-                    func_21(matrix)
-                elif f == "c":
-                    func_22(matrix)
-                elif f == "d":
-                    func_3(matrix)
-                elif f == "e":
-                    matrix = func_17(matrix)
-                elif f == "0":
-                    pass
-                else:
-                    print("Неверный выбор.")
+            matrix = apply_operation(matrix)
 
         elif choice == "5":
             print("Выход.")
